@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start SmartPass Backend (Port 8000)",
+      "type": "shell",
+      "command": "php spark serve --host 0.0.0.0 --port 8000",
+      "options": {
+        "cwd": "C:/laragon/www/smartpass_api"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Launch Pixel_9_Pro Emulator",
+      "type": "shell",
+      "command": ".\\.fvm\\flutter_sdk\\bin\\flutter.bat emulators --launch Pixel_9_Pro",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run SmartPass Mobile",
+      "type": "shell",
+      "command": ".\\.fvm\\flutter_sdk\\bin\\flutter.bat run",
+      "problemMatcher": []
+    }
+  ]
+}
