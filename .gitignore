@@ -49,3 +49,7 @@ app.*.map.json
 
 # Environment variables
 .env
+
+# Local Android build outputs & course materials
+/android/build/
+.amateri-praktikum/
