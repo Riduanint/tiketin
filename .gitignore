@@ -53,3 +53,11 @@ app.*.map.json
 # Local Android build outputs & course materials
 /android/build/
 .amateri-praktikum/
+
+# Non-essential desktop targets, tests, and local IDE/FVM config
+/linux/
+/macos/
+/windows/
+/test/
+/.vscode/
+.fvmrc
