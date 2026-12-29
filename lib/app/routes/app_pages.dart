@@ -4,6 +4,10 @@ import 'package:get/get.dart';
 import '../modules/auth/auth_controller.dart';
 import '../modules/auth/login_view.dart';
 import '../modules/auth/splash_view.dart';
+import '../modules/customer_home/customer_home_controller.dart';
+import '../modules/customer_home/customer_home_view.dart';
+import '../modules/order/order_controller.dart';
+import '../modules/order/order_view.dart';
 import 'app_routes.dart';
 
 // Middleware: wajib login
@@ -42,7 +46,20 @@ abstract class AppPages {
   static final pages = <GetPage>[
     GetPage(name: AppRoutes.splash, page: () => const SplashView()),
     GetPage(name: AppRoutes.login, page: () => const LoginView()),
-    // Pertemuan 2: + customerHome, + order
+    GetPage(
+      name: AppRoutes.customerHome,
+      page: () => const CustomerHomeView(),
+      binding: BindingsBuilder(
+        () => Get.lazyPut(() => CustomerHomeController()),
+      ),
+      middlewares: [AuthMiddleware(), RoleMiddleware('customer')],
+    ),
+    GetPage(
+      name: AppRoutes.order,
+      page: () => const OrderView(),
+      binding: BindingsBuilder(() => Get.lazyPut(() => OrderController())),
+      middlewares: [AuthMiddleware(), RoleMiddleware('customer')],
+    ),
     // Pertemuan 3: + myTickets
     // Pertemuan 4: + officerScanner
   ];

@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../core/network/dio_client.dart';
+import '../models/event_model.dart';
+import '../models/order_model.dart';
 import '../models/user_model.dart';
 
 // Hasil login: token + user
@@ -48,6 +52,49 @@ class ApiProvider {
     return LoginResult(
       token: res.data['token'],
       user: UserModel.fromJson(res.data['user']),
+    );
+  }
+
+  Future<List<EventModel>> getEvents({String? search}) async {
+    final res = await _dio.get(
+      '/api/v1/events',
+      queryParameters: {
+        if (search != null && search.isNotEmpty) 'search': search,
+      },
+    );
+    final List list = res.data['data'] ?? [];
+    return list.map((e) => EventModel.fromJson(e)).toList();
+  }
+
+  Future<OrderModel> createOrder(int eventId, int quantity) async {
+    final res = await _dio.post(
+      '/api/v1/orders',
+      data: {
+        'event_id': eventId,
+        'quantity': quantity,
+      },
+    );
+    return OrderModel.fromJson(res.data['data']);
+  }
+
+  // Unggah bukti bayar multipart + callback progres (0.0 - 1.0)
+  Future<void> payOrder(
+    int orderId,
+    File proofFile, {
+    void Function(double progress)? onProgress,
+  }) async {
+    final form = FormData.fromMap({
+      'payment_proof': await MultipartFile.fromFile(
+        proofFile.path,
+        filename: proofFile.path.split('/').last,
+      ),
+    });
+    await _dio.post(
+      '/api/v1/orders/$orderId/pay',
+      data: form,
+      onSendProgress: (sent, total) {
+        if (total > 0 && onProgress != null) onProgress(sent / total);
+      },
     );
   }
 
